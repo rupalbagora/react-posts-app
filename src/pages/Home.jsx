@@ -38,7 +38,7 @@ function Home() {
   useEffect(() => {
     dispatch(fetchPosts());
   }, [dispatch]);
-  
+
 useEffect(() => {
   window.scrollTo({
     top: 0,
@@ -65,30 +65,31 @@ useEffect(() => {
   return (
     <>
       <Header />
+      <div className="bg-blue-50">
+        <Container>
+          {loading && <Loader />}
 
-      <Container>
-        {loading && <Loader />}
+          {!loading && error && <ErrorState message={error} />}
 
-        {!loading && error && <ErrorState message={error} />}
+          {!loading && !error && filteredPosts.length === 0 && <EmptyState />}
 
-        {!loading && !error && filteredPosts.length === 0 && <EmptyState />}
+          {!loading && !error && filteredPosts.length > 0 && (
+            <>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {currentItems.map((post) => (
+                  <PostCard key={post.id} post={post} />
+                ))}
+              </div>
 
-        {!loading && !error && filteredPosts.length > 0 && (
-          <>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {currentItems.map((post) => (
-                <PostCard key={post.id} post={post} />
-              ))}
-            </div>
-
-            <Pagination
-              totalPages={totalPages}
-              currentPage={currentPage}
-              onPageChange={(page) => dispatch(setCurrentPage(page))}
-            />
-          </>
-        )}
-      </Container>
+              <Pagination
+                totalPages={totalPages}
+                currentPage={currentPage}
+                onPageChange={(page) => dispatch(setCurrentPage(page))}
+              />
+            </>
+          )}
+        </Container>
+      </div>
     </>
   );
 }
